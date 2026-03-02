@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Connection Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #111;
+            color: #0f0;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #333;
+            color: #fff;
+            border: 1px solid #fff;
+        }
+
+        #log {
+            margin-top: 20px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .error {
+            color: #f55;
+        }
+
+        .success {
+            color: #5f5;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Viral-Stratege API Test</h1>
+    <p>Click the button below to test the connection to Groq Cloud.</p>
+    <button id="testBtn">TEST API CONNECTION</button>
+    <div id="log">Waiting...</div>
+
+    <script>
+        const logDiv = document.getElementById('log');
+        const btn = document.getElementById('testBtn');
+        const apiKey = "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";
+
+        function log(msg, type = 'info') {
+            const entry = document.createElement('div');
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            if (type === 'error') entry.className = 'error';
+            if (type === 'success') entry.className = 'success';
+            logDiv.appendChild(entry);
+            console.log(msg);
+        }
+
+        btn.addEventListener('click', async () => {
+            log("--- STARTING TEST ---");
+            btn.disabled = true;
+            btn.textContent = "Testing...";
+
+            try {
+                const url = "https://api.groq.com/openai/v1/chat/completions";
+                log(`Target URL: ${url}`);
+                log(`API Key: ${apiKey.substring(0, 10)}...`);
+
+                const requestBody = {
+                    model: "llama-3.3-70b-versatile",
+                    messages: [
+                        { role: "user", content: "Say 'Hello World' if you can hear me." }
+                    ],
+                    temperature: 0.7
+                };
+
+                log("Sending request...");
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                log(`Response Status: ${response.status}`);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP Error ${response.status}: ${errorText}`);
+                }
+
+                const data = await response.json();
+                log("Data received!", 'success');
+                log(`AI Says: ${data.choices[0].message.content}`, 'success');
+                log("--- TEST PASSED ---", 'success');
+
+            } catch (error) {
+                log(`TEST FAILED: ${error.message}`, 'error');
+                log("Please verify your internet connection and that 'gsk' key is valid.", 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "TEST API CONNECTION";
+            }
+        });
+    </script>
+</body>
+
+</html>

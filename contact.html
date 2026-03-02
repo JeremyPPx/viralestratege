@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral-Stratege | Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <div class="app-container">
+        <header>
+            <nav class="top-nav glass-panel">
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            <span data-i18n="nav_home">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="blueprint.html">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <span data-i18n="nav_blueprint">Blueprint</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html#features">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <span data-i18n="nav_features">Features</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html" class="active">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span data-i18n="nav_contact">Contact</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="logo" data-i18n="app_title">VIRAL<span class="highlight">STRATEGE</span></div>
+            <p class="tagline" data-i18n="app_tagline">From Raw Footage to Viral Gold.</p>
+        </header>
+
+        <main>
+            <section class="contact-section" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 2rem;" data-i18n="contact_hero_title">
+                    Let's go <span class="highlight">Viral</span> together.</h1>
+
+                <div class="glass-panel" style="padding: 2rem; text-align: left;">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact_label_name">Name</label>
+                            <input type="text" id="name" placeholder="Your Name"
+                                data-i18n-placeholder="contact_placeholder_name" required
+                                style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; color: white;">
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label for="email" data-i18n="contact_label_email">Email</label>
+                            <input type="email" id="email" placeholder="your@email.com"
+                                data-i18n-placeholder="contact_placeholder_email" required
+                                style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; color: white;">
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label for="message" data-i18n="contact_label_message">Message</label>
+                            <textarea id="message" rows="5" placeholder="How can we help you?"
+                                data-i18n-placeholder="contact_placeholder_message" required
+                                style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; color: white; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="margin-top: 2rem; width: 100%;"
+                            data-i18n="contact_btn_send">
+                            SEND MESSAGE
+                        </button>
+                    </form>
+                </div>
+
+                <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <div class="glass-panel" style="padding: 1.5rem; flex: 1; min-width: 200px;">
+                        <h3 data-i18n="contact_info_email">📧 Email</h3>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;">support@viralstratege.ai</p>
+                    </div>
+                    <div class="glass-panel" style="padding: 1.5rem; flex: 1; min-width: 200px;">
+                        <h3 data-i18n="contact_info_office">🏢 Office</h3>
+                        <p style="color: var(--text-secondary); margin-top: 0.5rem;" data-i18n="contact_info_location">
+                            Berlin, Germany</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#" id="openImprint" data-i18n="footer_imprint">Impressum</a>
+                <span class="separator">•</span>
+                <a href="#" id="openPrivacy" data-i18n="footer_privacy">Datenschutz</a>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.5;" data-i18n="powered_by">Powered by Llama 3 & Viral-Stratege AI</p>
+        </footer>
+    </div>
+
+    <!-- Legal Modals (kept for consistency) -->
+    <div id="legalModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <button class="close-modal">&times;</button>
+            <div id="imprintContent" class="legal-text hidden">
+                <h3 data-i18n="footer_imprint">Impressum</h3>
+                <p>Angaben gemäß § 5 TMG</p>
+                <br>
+                <p><strong>Betreiber:</strong><br>[Dein Name/Firma]<br>[Deine Straße Hausnummer]<br>[PLZ Ort]</p>
+                <br>
+                <p><strong>Kontakt:</strong><br>E-Mail: [Deine E-Mail]<br>Telefon: [Deine Nummer]</p>
+            </div>
+            <div id="privacyContent" class="legal-text hidden">
+                <h3 data-i18n="footer_privacy">Datenschutzerklärung</h3>
+                <!-- ... existing privacy content ... -->
+                <p>See index.html for full text.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

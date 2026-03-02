@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Viral Strategist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 id="authTitle">Viral Strategist</h2>
+            <p id="authSubtitle">Exklusiver Zugang zum Strategie-Tool</p>
+
+            <form id="authForm">
+                <div class="input-group">
+                    <label for="email">E-Mail Adresse</label>
+                    <input type="email" id="email" required placeholder="name@beispiel.de">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Passwort</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+
+                <div id="registerFields" class="hidden">
+                    <div class="input-group">
+                        <label for="confirmPassword">Passwort bestätigen</label>
+                        <input type="password" id="confirmPassword" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="cta-button" id="submitBtn">Einloggen</button>
+            </form>
+
+            <div class="auth-footer">
+                <p id="toggleText">Noch keinen Account? <a href="#" id="toggleAuth">Hier registrieren</a></p>
+                <p id="message" class="error-message hidden"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Check if already logged in
+        if (checkAuthStatus()) {
+            window.location.href = 'blueprint.html';
+        }
+    </script>
+</body>
+
+</html>

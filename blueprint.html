@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral-Stratege | The Blueprint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        if (!checkAuthStatus()) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <div class="app-container">
+        <header>
+            <nav class="top-nav glass-panel">
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            <span data-i18n="nav_home">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="blueprint.html" class="active">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <span data-i18n="nav_blueprint">Blueprint</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html#features">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <span data-i18n="nav_features">Features</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span data-i18n="nav_contact">Contact</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="logout()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span data-i18n="nav_logout">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="logo" data-i18n="app_title">VIRAL<span class="highlight">STRATEGE</span></div>
+            <p class="tagline" data-i18n="app_tagline">From Raw Footage to Viral Gold.</p>
+            <div class="header-actions">
+                <button id="toggleHistory" class="glass-panel"
+                    style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span data-i18n="btn_history">History</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero and Features REMOVED in app.html -->
+
+            <section class="input-section" id="appStart">
+                <div class="card glass-panel">
+                    <h2 data-i18n="input_section_title">Input Data</h2>
+                    <form id="viralForm">
+                        <div class="form-group">
+                            <label data-i18n="format_label">Video Format</label>
+                            <div class="format-options">
+                                <label class="radio-option">
+                                    <input type="radio" name="videoFormat" value="long" checked>
+                                    <span class="radio-custom"></span>
+                                    <span data-i18n="format_long">Long Form (YouTube)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="videoFormat" value="short">
+                                    <span class="radio-custom"></span>
+                                    <span data-i18n="format_short">Short Form (Shorts/Reels/TikTok)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="transcript" data-i18n="transcript_label">Video Transcript</label>
+
+                            <!-- Video Upload Feature -->
+                            <div class="upload-container"
+                                style="margin-bottom: 1rem; border: 1px dashed var(--border-color); padding: 1rem; border-radius: 8px; text-align: center;">
+                                <label for="videoFile" style="cursor: pointer; display: block; margin-bottom: 0;">
+                                    <span id="uploadLabelText" data-i18n="upload_label_default">📁 Upload Video/Audio
+                                        (max 25MB)</span>
+                                    <input type="file" id="videoFile" accept="video/*,audio/*" style="display: none;">
+                                </label>
+                                <div id="transcriptionStatus" class="hidden"
+                                    style="color: var(--accent-purple); margin-top: 0.5rem; font-size: 0.9rem;"
+                                    data-i18n="status_transcribing">
+                                    Running 'Whisper' AI Transcription...
+                                </div>
+                            </div>
+
+                            <textarea id="transcript" data-i18n-placeholder="transcript_placeholder"
+                                placeholder="Paste your video transcript here... OR upload a file above."
+                                required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="scene" data-i18n="scene_label">Visual Scene Description</label>
+                            <textarea id="scene" data-i18n-placeholder="scene_placeholder"
+                                placeholder="Describe the visual scene (e.g., 'Man sitting at desk, messy room, looking stressed')..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" id="generateBtn" class="cta-button">
+                            <span class="btn-text" data-i18n="btn_generate">GENERATE BLUEPRINT</span>
+                            <div class="btn-glitch"></div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="output-section hidden" id="outputSection">
+                <div class="loading-overlay hidden" id="loadingOverlay">
+                    <div class="loader"></div>
+                    <p class="loading-text" data-i18n="loading_text">Analyzing Retention Triggers...</p>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <!-- The Hook Surgery -->
+                    <div class="card result-card">
+                        <div class="card-header">
+                            <h3 data-i18n="result_hook">🔪 The 'Hook' Surgery</h3>
+                            <span class="badge score-badge" data-i18n="badge_critical">CRITICAL</span>
+                        </div>
+                        <div class="card-content" id="hookOutput">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+
+                    <!-- 3 High-CTR Title Options -->
+                    <div class="card result-card">
+                        <div class="card-header">
+                            <h3 data-i18n="result_titles">🔥 3 High-CTR Titles</h3>
+                        </div>
+                        <div class="card-content titles-grid" id="titlesOutput">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+
+                    <!-- The Thumbnail Blueprint -->
+                    <div class="card result-card">
+                        <div class="card-header">
+                            <h3 data-i18n="result_thumbnail">🖼️ The Thumbnail Blueprint</h3>
+                        </div>
+                        <div class="card-content" id="thumbnailOutput">
+                            <!-- Dynamic Content -->
+                        </div>
+                        <div id="thumbnailMockupContainer" class="thumbnail-mockup hidden">
+                            <div class="mockup-background"></div>
+                            <div class="mockup-overlay-text"></div>
+                            <div class="mockup-character">👤</div>
+                            <div class="mockup-indicator">⭕</div>
+                        </div>
+                    </div>
+
+                    <!-- Retention Map -->
+                    <div class="card result-card">
+                        <div class="card-header">
+                            <h3 data-i18n="result_retention">📈 Retention Map</h3>
+                        </div>
+                        <div class="card-content" id="retentionOutput">
+                            <!-- Dynamic Content -->
+                        </div>
+                        <div class="graph-container" style="height: 200px; margin-top: 1rem;">
+                            <canvas id="retentionChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <!-- SEO & Discovery -->
+                    <div class="card result-card">
+                        <div class="card-header">
+                            <h3 data-i18n="result_seo">🔍 SEO & Discovery</h3>
+                        </div>
+                        <div class="card-content" id="seoOutput">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+
+                    <!-- Viral Rewrite Section (Initially Hidden) -->
+                    <div class="card result-card" id="rewriteSectionContainer"
+                        style="display:none; border-left: 4px solid var(--accent-green);">
+                        <div class="card-header">
+                            <h3 data-i18n="result_rewrite">✨ Viral Transcript Rewrite</h3>
+                            <span class="badge"
+                                style="background: rgba(16, 185, 129, 0.2); color: var(--accent-green);">BONUS</span>
+                        </div>
+                        <div class="card-content">
+                            <p style="margin-bottom: 1rem;" data-i18n="rewrite_description">Get a fully rewritten
+                                version of your script optimized for
+                                maximum retention.</p>
+                            <button id="rewriteBtn" class="cta-button"
+                                style="background: linear-gradient(135deg, var(--accent-green), #059669); font-size: 1rem; padding: 0.8rem;"
+                                data-i18n="btn_rewrite">
+                                GENERATE VIRAL REWRITE
+                            </button>
+                            <div id="rewriteLoader" class="hidden"
+                                style="margin-top: 1rem; color: var(--accent-green); font-weight: bold; animation: pulse 1.5s infinite;"
+                                data-i18n="loader_rewrite">
+                                Writing viral gold...
+                            </div>
+                            <div id="rewriteOutput"
+                                style="margin-top: 1.5rem; white-space: pre-wrap; display: none; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color); font-family: monospace; font-size: 0.9rem;">
+                            </div>
+                            <button id="continueRewriteBtn" class="cta-button"
+                                style="display: none; margin-top: 1rem; background: rgba(16, 185, 129, 0.2); border: 1px solid var(--accent-green); color: var(--accent-green); font-size: 0.9rem; padding: 0.6rem;"
+                                data-i18n="btn_continue">
+                                ➡️ CONTINUE GENERATING
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#" id="openImprint" data-i18n="footer_imprint">Impressum</a>
+                <span class="separator">•</span>
+                <a href="#" id="openPrivacy" data-i18n="footer_privacy">Datenschutz</a>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.5;" data-i18n="powered_by">Powered by Llama 3 & Viral-Stratege AI</p>
+        </footer>
+    </div>
+
+    <!-- History Dashboard Modal -->
+    <div id="historyModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel" style="max-width: 600px;">
+            <button class="close-modal" id="closeHistory">&times;</button>
+            <h3 data-i18n="history_title">Blueprint History</h3>
+            <div id="historyList" class="history-grid" style="margin-top: 1rem; max-height: 400px; overflow-y: auto;">
+                <!-- Historical items go here -->
+                <p style="opacity: 0.5;" data-i18n="no_history">No history yet...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="legalModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <button class="close-modal">&times;</button>
+            <div id="imprintContent" class="legal-text hidden">
+                <h3 data-i18n="footer_imprint">Impressum</h3>
+                <p>Angaben gemäß § 5 TMG</p>
+                <br>
+                <p><strong>Betreiber:</strong><br>[Dein Name/Firma]<br>[Deine Straße Hausnummer]<br>[PLZ Ort]</p>
+                <br>
+                <p><strong>Kontakt:</strong><br>E-Mail: [Deine E-Mail]<br>Telefon: [Deine Nummer]</p>
+            </div>
+            <div id="privacyContent" class="legal-text hidden">
+                <h3 data-i18n="footer_privacy">Datenschutzerklärung</h3>
+                <p><strong>1. Datenschutz auf einen Blick</strong><br>Wir nehmen den Schutz Ihrer persönlichen Daten
+                    sehr ernst. Da diese Anwendung <strong>client-seitig</strong> läuft (lokal in Ihrem Browser), werden
+                    keine Eingaben (Transkripte, Szenen) dauerhaft auf unseren Servern gespeichert. Die Verarbeitung
+                    erfolgt direkt über die API von Groq Inc.</p>
+                <br>
+                <p><strong>2. API-Nutzung (Groq)</strong><br>Zur Generierung der Inhalte werden Ihre Texteingaben an die
+                    API von Groq Inc. übermittelt. Bitte beachten Sie deren <a href="https://groq.com/privacy"
+                        target="_blank" style="color: var(--accent-purple);">Datenschutzbestimmungen</a>. Wir speichern
+                    diese Daten nicht zwischen.</p>
+                <br>
+                <p><strong>3. API Key</strong><br>Ihr API-Key wird (in der lokalen Version) im
+                    Quellcode/Browser-Speicher verwaltet. Geben Sie diesen Key nicht weiter.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
